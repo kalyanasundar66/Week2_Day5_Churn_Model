@@ -1,0 +1,4 @@
+customerID,churn_probability,churn_prediction
+NEW0001,0.8813109,Yes
+NEW0002,0.026582262,No
+NEW0003,0.8584243,Yes
