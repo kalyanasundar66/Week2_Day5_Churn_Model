@@ -42,6 +42,22 @@ The selected XGBoost model was evaluated once on the held-out test dataset conta
 
 The model achieved 75.40% recall, identifying approximately 75% of actual churners in the test dataset. The ROC-AUC of 0.8424 indicates good ability to distinguish between churn and non-churn customers.
 
+### Feature Importance – Top Five
+
+The XGBoost feature importance analysis identified the following important predictors of customer churn:
+
+1. **Month-to-month contract:** Customers without long-term contracts may be more likely to leave. The business can consider suitable long-term contract offers.
+
+2. **Fiber optic internet:** Internet service type is an important predictor. The business should review service quality and pricing.
+
+3. **No online security:** Customers without online security may have different service requirements. Consider relevant service recommendations.
+
+4. **No technical support:** Lack of technical support may be associated with customer dissatisfaction. Improve support availability and response times.
+
+5. **DSL internet:** Internet service type contributes to churn predictions. Review customer satisfaction and service expectations.
+
+These features show associations learned by the model. They do not prove that these factors directly cause customer churn.
+
 ## 5. Limitations
 The model's predictions are not guaranteed to identify every customer who will churn. The selected threshold produces false positives as well as false negatives. Model performance may change when customer behaviour, pricing or services change. The model's feature importance values show associations, not causation.
 
