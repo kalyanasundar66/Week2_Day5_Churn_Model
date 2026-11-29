@@ -10,15 +10,37 @@ The project uses the IBM Telco Customer Churn dataset containing 7,043 customer 
 Data cleaning, exploratory data analysis and feature engineering were performed. Logistic Regression, Random Forest and XGBoost models were compared. RandomizedSearchCV was used to tune the two selected baseline models. XGBoost was selected for deployment based on its F1 score. Class imbalance was handled using `scale_pos_weight`. A decision threshold of 0.53 was selected to target at least 75% churn recall. The complete preprocessing and prediction pipeline was saved using joblib.
 
 ## 4. Results
-The final XGBoost model achieved the following results on the held-out test dataset:
 
-- ROC-AUC: 0.8424
-- F1-score: 0.6274
-- Recall: 75.40%
-- Precision: 53.71%
-- Accuracy: 76.22%
+The selected XGBoost model was evaluated once on the held-out test dataset containing 1,409 customer records. A decision threshold of 0.53 was used to classify customers as likely to churn or not churn.
 
-The model was saved as `xgboost_churn_model.joblib`. A prediction script was developed to process new customer CSV files and generate churn probabilities and predictions.
+### Model Performance
+
+| Evaluation Metric | Result |
+|---|---:|
+| ROC-AUC | 0.8424 |
+| Accuracy | 76.22% |
+| Precision | 53.71% |
+| Recall | 75.40% |
+| F1-score | 62.74% |
+| Decision Threshold | 0.53 |
+
+### Confusion Matrix
+
+| Actual / Predicted | Not Churn | Churn |
+|---|---:|---:|
+| Not Churn | 792 | 243 |
+| Churn | 92 | 282 |
+
+![XGBoost Test Confusion Matrix](../outputs/xgboost_test_confusion_matrix.png)
+
+### Interpretation
+
+- **True Negatives (792):** Correctly identified customers who did not churn.
+- **False Positives (243):** Customers predicted to churn who actually did not churn.
+- **False Negatives (92):** Actual churners incorrectly predicted as not churning.
+- **True Positives (282):** Correctly identified customers who churned.
+
+The model achieved 75.40% recall, identifying approximately 75% of actual churners in the test dataset. The ROC-AUC of 0.8424 indicates good ability to distinguish between churn and non-churn customers.
 
 ## 5. Limitations
 The model's predictions are not guaranteed to identify every customer who will churn. The selected threshold produces false positives as well as false negatives. Model performance may change when customer behaviour, pricing or services change. The model's feature importance values show associations, not causation.
