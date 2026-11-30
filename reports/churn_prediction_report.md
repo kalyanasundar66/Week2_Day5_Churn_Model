@@ -61,6 +61,42 @@ These features show associations learned by the model. They do not prove that th
 ## 5. Limitations
 The model's predictions are not guaranteed to identify every customer who will churn. The selected threshold produces false positives as well as false negatives. Model performance may change when customer behaviour, pricing or services change. The model's feature importance values show associations, not causation.
 
+### Bonus Challenge – SHAP Explainability
+
+SHAP (SHapley Additive exPlanations) was used to explain three individual customer predictions from the selected XGBoost model. Three customers representing low, medium and high predicted churn probabilities were selected from the held-out test dataset.
+
+#### Customer 1 – Low Risk
+
+- Predicted churn probability: 0.07%.
+- Actual churn: No.
+- Predicted churn: No.
+
+The strongest factors decreasing churn probability were tenure (-0.1199), month-to-month contract (-0.0605) and average monthly spend (-0.0508). These factors contributed to the very low predicted churn risk.
+
+#### Customer 2 – Medium Risk
+
+- Predicted churn probability: 34.63%.
+- Actual churn: No.
+- Predicted churn: No.
+
+Monthly charges (+0.0755), one-year contract (+0.0586) and electronic check payment (+0.0418) were among the strongest positive SHAP contributions. The overall probability remained below the selected 0.53 classification threshold.
+
+#### Customer 3 – High Risk
+
+- Predicted churn probability: 97.83%.
+- Actual churn: Yes.
+- Predicted churn: Yes.
+
+The strongest factors increasing churn probability were tenure (+0.1392), month-to-month contract (+0.1009) and absence of online security (+0.0397). These contributions helped explain the high predicted churn risk.
+
+#### SHAP Conclusion
+
+The SHAP analysis demonstrates how different customer characteristics influence individual model predictions. Positive SHAP values increase the predicted churn score, while negative SHAP values decrease it. All three selected examples were correctly classified by the model.
+
+The three individual SHAP waterfall plots and customer summary are saved in `outputs/shap/`.
+
+SHAP values explain the model's learned associations and should not be interpreted as proof of causation.
+
 ## 6. Recommendations
 The business can use churn probabilities to prioritize customer-retention activities. Customers identified as high risk can be contacted with relevant service support, contract options or retention offers. Model performance should be monitored regularly and retrained when new customer data becomes available.
 

@@ -1,0 +1,4 @@
+Customer,Risk Category,Predicted Churn Probability,Actual Churn,Predicted Churn
+Customer 1,Low Risk,0.00074966217,0,0
+Customer 2,Medium Risk,0.34630612,0,0
+Customer 3,High Risk,0.97825295,1,1
